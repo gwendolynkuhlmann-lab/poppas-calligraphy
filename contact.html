@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Contact | Poppa's Calligraphy</title>
-<meta name="description" content="Questions about an order, a commission idea, or just want to say hello — reach Poppa's Calligraphy here. Also find shipping, care, and commission timeline FAQs."/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f3f2f2'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='60' fill='%237d5411' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E"/>
+<title>Contact | Bob's Ink Shop</title>
+<meta name="description" content="Questions about an order, a commission idea, or just want to say hello — reach Bob's Ink Shop here. Also find shipping, care, and commission timeline FAQs."/>
+<link rel="icon" type="image/png" href="images/bobs-ink-seal-96.png"/>
 <link rel="stylesheet" href="./ds/styles.css"/>
+<link rel="stylesheet" href="./ds/brand.css"/>
 <style>
   .ic{width:19px;height:19px}
   .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -28,30 +29,45 @@
     section[style*="var(--space-8) var(--space-4)"]{padding-left:var(--space-3) !important;padding-right:var(--space-3) !important}
     .nav > div:nth-child(2){gap:var(--space-3) !important;font-size:13px}
   }
+  .contact-layout{padding:0 !important;gap:64px !important}
+  .contact-layout h2{font:500 15px/1 var(--font-body);letter-spacing:.26em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--walnut) 20%,transparent)}
+  details.faq summary{font:500 20px/1.2 var(--font-heading);letter-spacing:.08em;text-transform:uppercase}
+  details.faq summary::after{color:var(--seal);font-size:22px}
+  .contact-layout h5{font:600 10.5px/1 var(--font-body);letter-spacing:.22em;text-transform:uppercase}
 </style>
 </head>
 <body>
 
-<div style="max-width:1180px;margin:0 auto">
-
-<nav class="nav" style="justify-content:space-between">
-  <div class="nav-brand">Poppa's Calligraphy</div>
-  <div style="display:flex;gap:var(--space-4);align-items:center">
+<header class="side" aria-label="Site">
+  <a class="side-brand" href="./home.html" aria-label="Bob's Ink Shop, home">
+    <img class="side-seal" src="images/bobs-ink-seal.png" alt="Bob's Ink wax seal" width="320" height="320"/>
+    <span class="side-word">Bob's Ink Shop</span>
+  </a>
+  <button class="side-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="side-links"><span></span><span></span><span></span></button>
+  <nav class="side-links" id="side-links">
     <a href="./home.html">Home</a>
-    <a href="./shop.html" hidden>Shop ▾</a>
-    <a href="./ink-shop.html">Bob's Ink Shop</a>
-    <a href="./commissions.html">Originals &amp; Commissions</a>
-    <a href="#" hidden>About</a>
-    <a href="./contact.html" aria-current="page">Contact</a>
+    <a href="./home.html#shop">The Ink</a>
+    <a href="./home.html#story">Our Story</a>
+    <a href="./home.html#originals">Commissions</a>
+    <a href="./home.html#contact">Contact</a>
+    <span class="side-tick" aria-hidden="true"></span>
+  </nav>
+  <div class="side-foot">
+    <a href="./cart.html" class="cart-link" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Cart <span class="cart-count" data-cart-count hidden>0</span></a>
+    <a class="side-cta" href="./home.html#shop">Shop the Ink</a>
   </div>
-  <a href="./cart.html" class="ic cart-link" title="Cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
-</nav>
+</header>
 
-<section style="padding:var(--space-8) var(--space-4) var(--space-4)">
-  <div class="kicker">We'd Love to Hear From You</div>
-  <h1 style="margin-bottom:var(--space-2)">Contact</h1>
-  <p class="text-muted" style="max-width:56ch">Questions about an order, a commission idea, or just want to say hello — reach out below.</p>
-</section>
+<main class="page">
+
+
+<div class="page-head reveal">
+  <div class="sec-mark" aria-hidden="true"><span class="num">01</span><span class="label">Contact</span></div>
+  <div>
+    <h1 class="display"><span class="script">we'd love to hear from you</span>Contact</h1>
+    <p>Questions about an order, a commission idea, or just want to say hello? Reach out below.</p>
+  </div>
+</div>
 
 <div class="contact-layout">
 
@@ -59,7 +75,7 @@
     <!-- Sent by FormSubmit (formsubmit.co) to Gail, cc Bob. Visitor's email becomes the reply-to. -->
     <form id="contact-form" action="https://formsubmit.co/gailreid@charter.net" method="POST" style="display:flex;flex-direction:column;gap:var(--space-3)">
       <input type="hidden" name="_cc" value="bobreid2156@gmail.com"/>
-      <input type="hidden" name="_subject" value="New message from the Poppa's Calligraphy website"/>
+      <input type="hidden" name="_subject" value="New message from the Bob's Ink Shop website"/>
       <input type="hidden" name="_template" value="table"/>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
       <div class="field">
@@ -69,6 +85,16 @@
       <div class="field">
         <label for="email">Email</label>
         <input class="input" id="email" name="email" type="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="field">
+        <label for="topic">What's this about?</label>
+        <select class="input" id="topic" name="topic" required>
+          <option value="" disabled selected>Choose one</option>
+          <option value="Ink Order">Ink Order</option>
+          <option value="Art Supply Order">Art Supply Order</option>
+          <option value="Requesting a Commission">Requesting a Commission</option>
+          <option value="Asking about an Original">Asking about an Original</option>
+        </select>
       </div>
       <div class="field">
         <label for="message">Message</label>
@@ -104,51 +130,24 @@
 
 </div>
 
-<hr class="hr">
-<footer style="padding:var(--space-4);display:flex;justify-content:space-between;align-items:center">
-  <span class="text-muted" style="font-size:12px">© 2026 Poppa's Calligraphy</span>
+</main>
+
+<footer class="site-foot">
+  <div style="display:flex;align-items:center;gap:16px">
+    <img src="images/bobs-ink-seal-96.png" alt="" width="54" height="54"/>
+    <span class="script">Thanks for writing by hand.</span>
+  </div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap">
+    <a href="./home.html#shop">The Ink</a>
+    <a href="./home.html#originals">Commissions</a>
+    <a href="./home.html#contact">Contact</a>
+  </div>
+  <span>© 2026 Bob's Ink Shop</span>
 </footer>
 
-</div>
-
-<script>
-  // Send in the background so visitors stay on the page; without JS the form still posts normally.
-  (function () {
-    var form = document.getElementById('contact-form');
-    var status = document.getElementById('contact-status');
-    var button = form.querySelector('button[type="submit"]');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      button.disabled = true;
-      button.textContent = 'Sending…';
-      status.textContent = '';
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      })
-        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw d; }); })
-        .then(function () {
-          form.reset();
-          status.style.color = 'var(--color-accent-700)';
-          status.textContent = "Thank you! Your message is on its way, and we'll write back soon.";
-        })
-        .catch(function (err) {
-          var detail = err && err.message ? String(err.message) : '';
-          status.style.color = '#9b2c2c';
-          status.textContent = /activat/i.test(detail)
-            ? 'Almost there: this form needs a one-time activation. A confirmation email has been sent to the inbox it delivers to.'
-            : 'Sorry, something went wrong sending your message. Please try again in a moment.' + (detail ? ' (' + detail + ')' : '');
-          console.error('Contact form error:', err);
-        })
-        .finally(function () {
-          button.disabled = false;
-          button.textContent = 'Send Message';
-        });
-    });
-  })();
-</script>
+<script src="./js/contact.js"></script>
 
 <script src="./js/cart.js"></script>
+<script src="./js/site.js"></script>
 </body>
 </html>

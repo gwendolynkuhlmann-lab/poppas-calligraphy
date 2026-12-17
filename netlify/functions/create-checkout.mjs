@@ -98,7 +98,7 @@ export default async (req) => {
       shipping_address_collection: { allowed_countries: ['US'] },
       metadata: { source: SHOP_SOURCE },
       payment_intent_data: { metadata: { source: SHOP_SOURCE } },
-      success_url: `${site}/ink-shop.html?checkout=success`,
+      success_url: `${site}/?checkout=success#shop`,
       cancel_url: `${site}/cart.html?checkout=cancelled`,
       expires_at: Math.floor(Date.now() / 1000) + SESSION_MINUTES * 60,
     });

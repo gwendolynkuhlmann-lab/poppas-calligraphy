@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bob's Story | Bob's Ink Shop</title>
+<meta name="description" content="How a beech tree allergy, a calligraphy class and a neighbor's black walnut tree turned into Bob's Ink Shop. Another family affair."/>
+<link rel="icon" type="image/png" href="images/bobs-ink-seal-96.png"/>
+<link rel="stylesheet" href="./ds/styles.css"/>
+<link rel="stylesheet" href="./ds/brand.css"/>
+<style>
+  /* same structure as the home page's story section, at full length */
+  .story{padding:110px 80px 40px 64px;max-width:1240px;margin:0 auto}
+  .story-top{display:flex;gap:28px;align-items:flex-start}
+  .story-title{position:relative;z-index:3;font-size:clamp(56px,9vw,148px);color:var(--walnut);margin:20px 0 0 4%}
+  .story-title .script{display:block;font-size:.36em;margin:0 0 -.05em .1em}
+  .story-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;margin-top:-40px;align-items:start}
+  .story-text{padding:90px 0 0 4%}
+  .story-text p{max-width:58ch;font-size:16.5px;line-height:1.75}
+  .story-text .dropcap{font-size:18px}
+  .chapter{margin-bottom:84px;scroll-margin-top:40px}
+  .chapter-title{font:500 clamp(30px,3.2vw,44px)/1.05 var(--font-heading);letter-spacing:.12em;text-transform:uppercase;color:var(--walnut);margin:10px 0 26px}
+  .pull{font:italic 500 clamp(24px,2.4vw,32px)/1.3 var(--font-heading)!important;color:var(--seal);border-left:3px solid var(--seal);padding-left:22px;margin:34px 0}
+  .story-pic{position:sticky;top:48px}
+  .story-pic::before{content:"";position:absolute;left:-26px;top:-26px;width:62%;height:70%;background:var(--paper-2);z-index:0}
+  .story-pic::after{content:"";position:absolute;right:-18px;bottom:84px;width:90px;height:90px;background:var(--seal);z-index:0}
+  .chap-photos{position:relative;z-index:1}
+  .chap-frame{position:relative;aspect-ratio:4/5;max-height:72vh;width:100%;box-shadow:0 22px 44px rgba(42,30,24,.3);overflow:hidden;background:var(--walnut)}
+  .chap-photo{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+  .chap-photo.is-on{opacity:1}
+  .chap-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .chap-cap{display:flex;gap:14px;align-items:baseline;margin:14px 0 0;font:italic 13px/1.4 var(--font-body);color:var(--walnut);opacity:.85}
+  .chap-num{font:600 11px/1 var(--font-body);font-style:normal;letter-spacing:.12em;color:var(--seal);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){.chap-photo{transition:none}}
+
+  .cta{text-align:center;padding:40px 80px 130px 64px}
+  .cta img{width:92px;height:auto;margin:0 auto 22px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  .cta .display{font-size:clamp(44px,6vw,96px);color:var(--walnut)}
+  .cta .display .script{display:block;font-size:.45em;margin-bottom:-.05em}
+  .cta p{max-width:52ch;margin:24px auto 30px;font-size:16px}
+  .cta-row{display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap}
+
+  @media (max-width:960px){
+    .story{padding-left:22px;padding-right:22px}
+    .story-top .sec-mark{display:none}
+    .story-title{margin-left:0}
+    .story-grid{grid-template-columns:1fr;margin-top:24px;gap:40px}
+    .story-pic{position:relative;top:auto;order:-1}
+    .story-pic::before{left:-12px;top:-12px}
+    .story-pic::after{right:-8px}
+    .story-text{padding:0}
+    .cta{padding:30px 22px 90px}
+  }
+</style>
+</head>
+<body>
+
+<header class="side" aria-label="Site">
+  <a class="side-brand" href="./home.html" aria-label="Bob's Ink Shop, home">
+    <img class="side-seal" src="images/bobs-ink-seal.png" alt="Bob's Ink wax seal" width="320" height="320"/>
+    <span class="side-word">Bob's Ink Shop</span>
+  </a>
+  <button class="side-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="side-links"><span></span><span></span><span></span></button>
+  <nav class="side-links" id="side-links">
+    <a href="./home.html">Home</a>
+    <a href="./home.html#shop">The Ink</a>
+    <a href="./story.html" aria-current="page">Our Story</a>
+    <a href="./home.html#originals">Commissions</a>
+    <a href="./home.html#contact">Contact</a>
+    <span class="side-tick" aria-hidden="true"></span>
+  </nav>
+  <div class="side-foot">
+    <a href="./cart.html" class="cart-link" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Cart <span class="cart-count" data-cart-count hidden>0</span></a>
+    <a class="side-cta" href="./home.html#shop">Shop the Ink</a>
+  </div>
+</header>
+
+<nav class="tracker" aria-label="Chapters on this page">
+  <span class="tracker-name" aria-hidden="true">Spain</span>
+  <a href="#spain" data-name="Spain" class="is-on">01</a>
+  <a href="#bob" data-name="Bob">02</a>
+  <a href="#new-art" data-name="A New Art">03</a>
+  <a href="#the-ink" data-name="The Ink">04</a>
+  <span class="tracker-scroll" aria-hidden="true">SCROLL<i></i></span>
+</nav>
+
+<main>
+<article class="story" id="intro">
+  <div class="story-top">
+    <div class="sec-mark" aria-hidden="true"><span class="num">04</span><span class="label">Our Story</span></div>
+    <h1 class="display story-title reveal"><span class="script">another family affair</span>Bob's Story</h1>
+  </div>
+  <div class="story-grid">
+    <div class="story-text">
+    <section class="chapter reveal" id="spain">
+      <p class="eyebrow">01 · Spain</p>
+      <h2 class="chapter-title">A trip to Spain</h2>
+      <p class="dropcap">In 2014, Bob was invited to Spain as one of the only living descendants of his father's regiment.</p>
+      <p>His father, also named Robert, flew as the top turret gunner on a B-17 Bomber during World War II. On one trip, shortly after D-Day, his plane was shot at over France while coming back from a mission in Germany. As the plane began to lose altitude, the pilot steered it over the mountains and just over the border into Spain, where they crashed just outside of the tiny village of Briggette, providing a great distraction from morning Mass.</p>
+      <p>The group of young American men were taken in, their wounds tended to, and the town treated them as honored guests. The regiment was MIA for several days, and when the army found out where they were, they didn't have the capacity to pick them up, so Uncle Sam simply sent the town money and asked them to keep taking care of their boys until they were fully recovered. For such a small town, this lives as a big part of their history. For all the descendants of that regiment, we likely have that town to thank for our existence.</p>
+      <p>Bob went over for a week and got to be immersed in a history his father had barely ever spoken about, and hear what it had meant to that town to take care of his dad.</p>
+      <p>Reeling from such a profound experience, he met my husband and me in Milan, and we road-tripped together down to Seville, camping in beautiful beech forests and stopping in small villages to look at the sights and eat some amazing tapas.</p>
+      <p>Bob caught the plane home from Seville with a chest cold. By the time he landed, it had become bronchitis, then pneumonia, then chronic asthma that simply wouldn't go away. For years.</p>
+      <p>Months later, we found out he is allergic to beech trees. The ones we slept under on those beautiful cool summer nights in the Spanish countryside.</p>
+      <p>He could no longer etch glass or slate or work with wood in any way. Too much dust. Everything he'd spent his adult life building was no longer possible for him to do. There were days he could barely walk to the end of the driveway.</p>
+      <p class="pull">I've never seen him so sad.</p>
+    </section>
+    <section class="chapter reveal" id="bob">
+      <p class="eyebrow">02 · Bob</p>
+      <h2 class="chapter-title">Who Bob is</h2>
+      <p>To understand why that loss hit so hard, you have to know who Bob is.</p>
+      <p>I grew up in what I can only describe as a mini artist commune: just me, Poppa, and Momma, and any time one of us had a big idea or a project, we all put our backs into it. At four, I remember sitting in our living room, painting gold leaf onto light fixtures Bob was making for Atlanta's King and Queen buildings. At eight, my Carmen Miranda Pizza Hat, conceived mostly by him and hot-glued together by the whole family, won the top prize at school for Earth Day.</p>
+      <p>Bob had gotten his MFA in technical theater from Purdue University after a stint in the Army stationed in Germany, and worked as a lighting and sound designer for Cincinnati Ballet and as a stagehand for some of the biggest acts moving through the Midwest. I have Pink Floyd and Emerson Lake and Palmer to thank for the fact that no amount of shouting at him in a crowded restaurant will allow him to hear me over the din.</p>
+      <p>While I was growing up, he moved into exhibition design and then sign making. I knew him as the entrepreneurial spirit whose signs were the coolest ones hanging around town, and the kind of person who always had to examine craftsmanship up close. "I bet I know how they made that," he'd say, his eyes shining as his hands moved over a beautiful carving or a painted sign in a window.</p>
+      <p>He spent decades making beautiful things for other people. And then, suddenly, he couldn't.</p>
+      <p>They closed the shop. Both his mother and my mother's mother died in the same year. Both my parents decided they were ready to hang it up and retire.</p>
+    </section>
+    <section class="chapter reveal" id="new-art">
+      <p class="eyebrow">03 · A New Art</p>
+      <h2 class="chapter-title">Something new</h2>
+      <p>2014 to 2017 will live in infamy. But it is also the time something new was born.</p>
+      <p>My poppa isn't the type of person who can sit with his hands still. At some point in 2016, he got a sketchbook and started playing around with drawing flowers. He'd spent years making beautiful things for other people, using woodworking and graphic design and etching. But this was the first time he was making something purely for himself.</p>
+      <p>But he didn't like his flowers.</p>
+      <p>It sent him down a rabbit hole into penmanship, into learning how to hold a pen and work with it so that it does what you want it to do. He went to a class on Spencerian Script, and that was it. He was hooked.</p>
+      <p>At 67, my father started an entirely new art form. Over the past ten years he has put in countless hours, gone to events, become part of both local and national communities of penmen, and was even president of the Atlanta Calligraphy Guild for a time.</p>
+      <p class="pull">And finally, in his own eyes, he is an artist.</p>
+      <p>When my first son was born, my parents were on the road in their RV, headed to an international calligraphy conference in Canada. They got the call, and my mom had an immediate inspiration. She and Bob set up a table in the conference cafeteria with my son's full name and date of birth, and high-quality card stock for the other calligraphers to work with. Bob handmade the binding and the covers. Gail wrote the story on the opening pages. Upon meeting my son a few months later, his grandparents presented him with a piece of art welcoming him to the world, made by the hands of an entire community of people who love the written word.</p>
+      <p class="pull">That's who these people are.</p>
+    </section>
+    <section class="chapter reveal" id="the-ink">
+      <p class="eyebrow">04 · The Ink</p>
+      <h2 class="chapter-title">The walnut tree</h2>
+      <p>A few years later, my husband and I moved our family to Atlanta to be closer to them. They drive up once a week to make dinner and get the kids to bed, all so we can have a night off. It's a dream.</p>
+      <p>On one of those visits, they noticed the ailing black walnut tree behind our neighbor's house was dropping walnuts into our backyard. My parents grabbed some grocery bags and started stuffing them full. They took the walnuts home, followed the instructions on YouTube University, and sure enough, had their very own Black Walnut Ink.</p>
+      <p>They've been giving it away for years. Now they're ready to share it with the wider community of penmen who might want some high-quality natural ink to make something beautiful.</p>
+      <p>And me? I've spent the post-pandemic years getting very good at building things for the internet. I told them, "Hey, I bet I can make you an online shop."</p>
+      <p class="pull">So here we are. Another family affair.</p>
+    </section>
+    </div>
+    <div class="story-pic reveal">
+      <!-- One photo per chapter. The photo changes only when the reader reaches a new chapter. -->
+      <div class="chap-photos" aria-live="polite">
+        <div class="chap-frame">
+          <figure class="chap-photo is-on" data-for="spain" data-caption="Placeholder: Spain photo coming">
+            <img src="images/hero-writing-pickup-rich-poster.jpg" alt="Bob's hand finishing a name in walnut ink with a dip pen"/>
+          </figure>
+          <figure class="chap-photo" data-for="bob" data-caption="Placeholder: Bob photo coming">
+            <img src="images/carved-paper-flow.jpg" alt="Flow, a framed carved paper piece by Bob" loading="lazy"/>
+          </figure>
+          <figure class="chap-photo" data-for="new-art" data-caption="Placeholder: calligraphy photo coming">
+            <img src="images/carved-paper-grace.jpg" alt="Detail of Grace, a carved paper rose atop sprays of tiny carved flowers" loading="lazy"/>
+          </figure>
+          <figure class="chap-photo" data-for="the-ink" data-caption="Placeholder: walnut ink photo coming">
+            <img src="images/ink-hero-group.jpg" alt="A table of walnut ink bottles and jars of every shape, each with a handwritten label" loading="lazy"/>
+          </figure>
+        </div>
+        <p class="chap-cap"><span class="chap-num">01 / 04</span> <span class="chap-text"></span></p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="cta">
+  <div class="reveal">
+    <img src="images/bobs-ink-seal.png" alt="" width="320" height="320"/>
+    <h2 class="display"><span class="script">from our backyard to your desk</span>The Ink</h2>
+    <p>Small-batch black walnut ink, made from those very walnuts and bottled by hand.</p>
+    <div class="cta-row">
+      <a href="./home.html#shop" class="btn-seal">Shop the Ink</a>
+      <a href="./home.html" class="btn-line" style="color:var(--walnut)">Back to Home</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div style="display:flex;align-items:center;gap:16px">
+    <img src="images/bobs-ink-seal-96.png" alt="" width="54" height="54"/>
+    <span class="script">Thanks for writing by hand.</span>
+  </div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap">
+    <a href="./home.html#shop">The Ink</a>
+    <a href="./home.html#originals">Commissions</a>
+    <a href="./home.html#contact">Contact</a>
+  </div>
+  <span>© 2026 Bob's Ink Shop</span>
+</footer>
+
+<script src="./js/cart.js"></script>
+<script src="./js/site.js"></script>
+<script>
+// Swap the side photo when a new chapter reaches the middle of the screen. No timer.
+(function () {
+  var photos = document.querySelectorAll('.chap-photo');
+  var num = document.querySelector('.chap-num');
+  var text = document.querySelector('.chap-text');
+  function show(id) {
+    photos.forEach(function (f, i) {
+      var on = f.getAttribute('data-for') === id;
+      f.classList.toggle('is-on', on);
+      if (on) {
+        num.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
+        text.textContent = f.getAttribute('data-caption') || '';
+      }
+    });
+  }
+  show(photos[0].getAttribute('data-for'));
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) show(e.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.chapter').forEach(function (c) { io.observe(c); });
+})();
+</script>
+</body>
+</html>
